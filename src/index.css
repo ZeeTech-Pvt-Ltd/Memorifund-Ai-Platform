@@ -1238,6 +1238,9 @@ body.menu-open { overflow: hidden; }
   .logo { gap: 8px; }
   .logo-mark svg { width: 32px; height: 32px; }
   .logo-text { font-size: 16px; white-space: nowrap; }
+  /* Mission items put the 01/02 number beside the copy; at 320 that leaves a
+     very narrow text column, so the number goes on top instead. */
+  .about-mission-item { flex-direction: column; gap: 10px; padding: 20px; }
 }
 
 /* Reduced motion */
