@@ -1241,6 +1241,8 @@ body.menu-open { overflow: hidden; }
   /* Mission items put the 01/02 number beside the copy; at 320 that leaves a
      very narrow text column, so the number goes on top instead. */
   .about-mission-item { flex-direction: column; gap: 10px; padding: 20px; }
+  /* Same for the contact cards: the icon sat beside a narrow text column. */
+  .ct-card { flex-direction: column; gap: 12px; }
 }
 
 /* Reduced motion */
