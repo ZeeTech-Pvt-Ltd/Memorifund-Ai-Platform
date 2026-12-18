@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { countries } from '../data/countries.js'
 
-// ISO code -> real flag image (flagcdn.com), same 20×15 flags as the reference.
-// (Emoji flags don't render on Windows, they show as letters like "AU".)
-const flagSrc = (code) => `https://flagcdn.com/w20/${code.toLowerCase()}.png`
+// ISO code -> flag image, self-hosted in public/flags (same 20x15 flags the
+// reference site used from flagcdn). Loading them from flagcdn logged QUIC
+// network errors in the console and handed a third party every visitor's
+// request; 242 files total about 50 KB.
+const flagSrc = (code) => `/flags/${code.toLowerCase()}.png`
 
 // Pinned to the top of the list with a divider, like intl-tel-input's preferred countries
 const preferredCodes = ['US', 'GB']
@@ -78,7 +80,7 @@ export default function PhoneNumberInput({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label={`Selected country ${sel[1]} (+${sel[2]})`}
+        aria-label={`Selected country ${sel[1]} +${sel[2]}`}
       >
         <img className="cp-flag" src={flagSrc(sel[0])} alt="" width="20" height="15" />
         <span className="cp-dial">+{sel[2]}</span>
@@ -129,7 +131,7 @@ export default function PhoneNumberInput({
                 className={`cp-pref ${code === country ? 'sel' : ''}`}
                 onClick={() => select([code, name, dial])}
               >
-                <img className="cp-flag" src={flagSrc(code)} alt="" width="20" height="15" />
+                <img className="cp-flag" src={flagSrc(code)} alt="" width="20" height="15" loading="lazy" />
                 <span className="cp-name">{name}</span>
                 <span className="cp-dial">+{dial}</span>
               </li>
@@ -143,7 +145,7 @@ export default function PhoneNumberInput({
                 className={code === country ? 'sel' : ''}
                 onClick={() => select([code, name, dial])}
               >
-                <img className="cp-flag" src={flagSrc(code)} alt="" width="20" height="15" />
+                <img className="cp-flag" src={flagSrc(code)} alt="" width="20" height="15" loading="lazy" />
                 <span className="cp-name">{name}</span>
                 <span className="cp-dial">+{dial}</span>
               </li>

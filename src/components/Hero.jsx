@@ -17,7 +17,10 @@ export default function Hero() {
       <div className="hero-overlay" aria-hidden="true"></div>
 
       <div className="container hero-inner">
-        <div className="hero-copy reveal">
+        {/* No `reveal` on the hero: it starts at opacity 0 until the observer
+            fires, which held the largest-contentful-paint back by the whole
+            transition. Above the fold paints immediately now. */}
+        <div className="hero-copy">
           <h1 className="h1">
             {hero.title} <mark>{hero.titleMark}</mark>
           </h1>
@@ -39,7 +42,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="form-wrap reveal">
+        <div className="form-wrap">
           <div className="form-ring"></div>
           <div className="reg-card">
             <h2>Register Now</h2>

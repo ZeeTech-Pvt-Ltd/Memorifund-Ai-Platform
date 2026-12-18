@@ -56,8 +56,12 @@ export default function RegistrationForm() {
   const formRef = useRef(null)
 
   // Auto-detect the visitor's country from their IP and preselect the
-  // matching dial code (e.g. a Pakistan IP selects +92). Tries a primary
-  // source then a fallback; defaults to AU if both fail.
+  // matching dial code (e.g. a Pakistan IP selects +92). Defaults to AU if
+  // the lookup fails.
+  //
+  // ipapi.co was removed: it answers without CORS headers once its free tier
+  // rate-limits, so every visit logged a CORS error in the console. ipinfo.io
+  // is the single source now.
   useEffect(() => {
     let cancelled = false
     const apply = (code) => {
@@ -65,19 +69,11 @@ export default function RegistrationForm() {
       const c = String(code || '').toUpperCase()
       if (countries.some((x) => x[0] === c)) setCountry(c)
     }
-    const trySource = (url, read) =>
-      fetch(url)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (!d) throw new Error('empty')
-          const code = read(d)
-          if (code) apply(code)
-          else throw new Error('no country')
-        })
 
-    trySource('https://ipapi.co/json/', (d) => d.country_code || d.country).catch(() =>
-      trySource('https://ipinfo.io/json', (d) => d.country).catch(() => {}),
-    )
+    fetch('https://ipinfo.io/json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.country) apply(d.country) })
+      .catch(() => {})
 
     return () => { cancelled = true }
   }, [])

@@ -83,11 +83,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-AU" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        {/* Country flags in the phone field come from flagcdn.com. */}
-        <link rel="preconnect" href="https://flagcdn.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://flagcdn.com" />
-      </head>
+      <head></head>
       <body>
         <Header />
         <main>{children}</main>
@@ -98,13 +94,14 @@ export default function RootLayout({ children }) {
         <NavHandler />
         <Analytics />
 
-        {/* Google Analytics (GA4). afterInteractive keeps it off the critical
-            path; gtag('config') sends the first page_view. */}
+        {/* Google Analytics (GA4). lazyOnload keeps it off the main thread
+            until the page has loaded, which was the single biggest slice of
+            total blocking time; gtag('config') still sends the first page_view. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-86L5V9DC26"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="ga4-init" strategy="afterInteractive">
+        <Script id="ga4-init" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
