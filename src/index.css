@@ -1230,6 +1230,11 @@ body.menu-open { overflow: hidden; }
      pair side by side on a phone. */
   .field-row, .field-row-contact { grid-template-columns: 1fr; }
   .form-wrap, .field-row > *, .pn-wrap { min-width: 0; }
+  /* At 320 the wordmark broke mid-brand ("Memorifund Ai" / "Platform").
+     Smaller type and a tighter mark keep it on one line next to the burger. */
+  .logo { gap: 8px; }
+  .logo-mark svg { width: 32px; height: 32px; }
+  .logo-text { font-size: 16px; white-space: nowrap; }
 }
 
 /* Reduced motion */
