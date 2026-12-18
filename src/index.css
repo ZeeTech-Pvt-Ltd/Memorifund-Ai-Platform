@@ -1194,8 +1194,11 @@ body.menu-open { overflow: hidden; }
   .about-hero-inner { grid-template-columns: 1fr; gap: 44px; }
   .about-pillars { grid-template-columns: repeat(2, 1fr); }
   .about-security { grid-template-columns: repeat(2, 1fr); }
-  .about-chip.one { left: 8px; }
-  .about-chip.two { right: 8px; }
+  /* About hero stacks below this width, and the two chips stopped sitting
+     beside the card and started sitting on top of its own header. Drop them
+     into normal flow under the visual. */
+  .about-visual { display: flex; flex-direction: column; gap: 12px; }
+  .about-chip { position: static; align-self: flex-start; }
 }
 @media (max-width: 640px) {
   .section { padding: 56px 0; }
