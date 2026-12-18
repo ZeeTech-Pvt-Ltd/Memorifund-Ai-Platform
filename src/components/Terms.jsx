@@ -113,7 +113,6 @@ export default function Terms() {
             Terms of <mark>Use</mark>
           </h1>
           <p className="lead">The rules that govern your use of the Memorifund Ai Platform platform.</p>
-          <span className="terms-updated">Last updated: 31 August 2026</span>
         </div>
       </section>
 
